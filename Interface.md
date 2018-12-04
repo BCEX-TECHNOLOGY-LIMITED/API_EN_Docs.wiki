@@ -205,7 +205,7 @@ limit | yes | string | limit amount | |
         ]
 ```
 ## <span id='trade'>the latest completed order of single symbol</span>
-### GET GET /rtdata/symbol/trade.json
+### GET /rtdata/symbol/trade.json
 **request parameter**
 
 **respond parameter**
