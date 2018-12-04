@@ -6,7 +6,7 @@ asset | <a href="#getBalance">POST /api_market/getBalance</a> | get balance
 trading pairs | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | token precision
 market condition | <a href="#apiKline">GET /api_market/apiKline</a> | K line
 market condition | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
-Market condition | <a href="#trade">http://single.static.com/test.openex.top/9/rtdata/symbol/trade.json</a> | latest trade record of single symbol
+Market condition | <a href="#trade">GET /rtdata/symbol/trade.json</a> | latest trade record of single symbol
 Market condition | <a href="#getDataOfTradesLatest">POST /api_market/getDataOfTradesLatest</a> | list of trade record of single symbol
 Market condition | <a href="#depth">POST /api_market/market/depth</a> | deep condition of market (single symbol)
 User order information | <a href="#placeOrder">POST /api_market/placeOrder</a> | place order
@@ -205,7 +205,7 @@ limit | yes | string | limit amount | |
         ]
 ```
 ## <span id='trade'>the latest completed order of single symbol</span>
-### GET http://single.static.com/test.openex.top/9/rtdata/symbol/trade.json
+### GET GET /rtdata/symbol/trade.json
 **request parameter**
 
 **respond parameter**
