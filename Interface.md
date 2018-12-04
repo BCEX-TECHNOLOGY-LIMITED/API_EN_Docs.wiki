@@ -2,7 +2,7 @@
 
 Interface type | request method | description
 ---|--- |---
-asset | <a href="#getBalance">POST /api_market/getBalance</a> | get balance
+asset | <a href="#get-balance">POST /api_market/getBalance</a> | get balance
 trading pairs | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | token precision
 market condition | <a href="#apiKline">GET /api_market/apiKline</a> | K line
 market condition | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
