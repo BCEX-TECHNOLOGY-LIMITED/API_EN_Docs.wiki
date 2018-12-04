@@ -1,0 +1,1207 @@
+## Interface list
+
+Interface type | request method | description
+---|--- |---
+asset | <a href="#getBalance">POST /api_market/getBalance</a> | get balance
+trading pairs | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | token precision
+market condition | <a href="#apiKline">GET /api_market/apiKline</a> | K line
+market condition | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
+Market condition | <a href="#trade">http://single.static.com/test.openex.top/9/rtdata/symbol/trade.json</a> | latest trade record of single symbol
+Market condition | <a href="#getDataOfTradesLatest">POST /api_market/getDataOfTradesLatest</a> | list of trade record of single symbol
+Market condition | <a href="#depth">POST /api_market/market/depth</a> | deep condition of market (single symbol)
+User order information | <a href="#placeOrder">POST /api_market/placeOrder</a> | place order
+User order information | <a href="#batchPlaceOrder">POST /api_market/batchPlaceOrder</a> | place batch orders
+User order information | <a href="#getOrdersByOrderNo">POST /api_market/getOrdersByOrderNo</a> | get list of orders by order number
+User order information | <a href="#cancelOrder">POST /api_market/cancelOrder</a> | cancel order
+User order information | <a href="#batchCancelOrder">POST /api_market/batchCancelOrder </a>| cancel batch orders by order numbers (pause) 
+User order information | <a href="#getOrderByOrderNo">POST /api_market/getOrderByOrderNo</a> | get order by order number
+User order information | <a href="#getOrders">POST /api_market/getOrders</a> | get list of user orders
+User order information | <a href="#getOrders_unsettled">POST /api_market/getOrders</a> | get list of uncompleted oders  
+User order information | <a href="#getTrades">POST /api_market/getTrades</a> | get list of completed orders
+User order information | <a href="#getTrades_single">POST /api_market/getTrades</a> |get list of trades of single symbol
+Deposit and withdraw | <a href="#searchDepositlList">POST /api_market/searchDepositlList</a> | search deposit list
+Deposit and withdraw | <a href="#searchWithdrawlList">POST /api_market/searchWithdrawlList</a> | search withdraw list
+## <span id='getBalance'>get balance</span>
+### POST /api_market/getBalance
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | int | page number | | 1~10000
+size | yes | int | orders on each page | | 1~100
+
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 3,
+        "data": [
+            {
+                "user_id": 1,
+                "org_id": 12,
+                "token": "BTC",
+                "usable": "0",
+                "locked": "0",
+                "total": "0"
+            },
+            {
+                "user_id": 1,
+                "org_id": 12,
+                "token": "ETH",
+                "usable": "0",
+                "locked": "0",
+                "total": "0"
+            }
+        ]
+    }
+}
+```
+**data introduction：**
+
+```
+        "data": [
+            {
+                "user_id": user id,
+                "org_id": organization id,
+                "token": token name,
+                "usable": usable asset,
+                "locked": locked asset,
+                "total": total asset
+            }
+        ]
+```
+## <span id='getTokenPrecision'>get token precision<span>
+### POST /api_market/getTokenPrecision
+**request parameter**
+
+**respond parameter**
+
+```
+{
+    "USDT": {
+        "phy_precision": 8,
+        "calc_precision": 8,
+        "biz_precision": 4
+    },
+    "BTC": {
+        "phy_precision": 8,
+        "calc_precision": 8,
+        "biz_precision": 4
+    },
+    "ETH": {
+        "phy_precision": 8,
+        "calc_precision": 8,
+        "biz_precision": 4
+    }
+}
+```
+**data introduction：**
+
+```
+    {
+        "calc_precision": calculation precision,
+        "phy_precision": physical precision,
+        "biz_precision": biz precision
+    }
+```
+## <span id='apiKline'>K line</span>
+### GET /api_market/apiKline
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+time_type | yes | string | K line type | | 1、5、10、15、30、60、240、1440、10080、43200 
+market | yes | string | market | | 
+token | yes | string | token name | | 
+limit | yes | string | limit amount | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "success",
+    "data": [
+        {
+            "c_price": "100",
+            "o_price": "100",
+            "min_price": "100",
+            "max_price": "100",
+            "volume": "0",
+            "timestamp": 1535618520000
+        },
+        {
+            "c_price": "100",
+            "o_price": "100",
+            "min_price": "100",
+            "max_price": "100",
+            "volume": "0",
+            "timestamp": 1535618580000
+        }
+    ]
+}
+```
+**data introduction**
+
+```
+    "data": [
+        {
+            "c_price": closing price,
+            "o_price": opening price,
+            "min_price": lowest price,
+            "max_price": highest price,
+            "volume": trading volume,
+            "timestamp": timestamp
+        }
+    ]
+```
+## <span id='getTradeLists'>get 24hr price for all symbles</span>
+### GET /rt/getTradeLists
+**request parameter**
+
+**respond parameter**
+```
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "USDT": [
+            {
+                "vol": "7.345",
+                "market": "USDT",
+                "token": "ONT",
+                "amount": "2",
+                "currency": {
+                    "KRW": "2638.4784009881"
+                },
+                "max_price": "5",
+                "min_price": "2.345",
+                "latest_price": "2.345",
+                "percent_change": "0.1725"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+"USDT": [ //trading section
+            {
+                "vol": trading volume,
+                "market": market,
+                "token": token name,
+                "amount": amount completed,
+                "currency": { //price according to fiat currency
+                    "KRW": KRW
+                },
+                "max_price": highest price,
+                "min_price": lowest price,
+                "latest_price": latest price,
+                "percent_change": percentage change
+            }
+        ]
+```
+## <span id='trade'>the latest completed order of single symbol</span>
+### GET http://single.static.com/test.openex.top/9/rtdata/symbol/trade.json
+**request parameter**
+
+**respond parameter**
+
+```
+[
+    {
+        "created_at": "2018-08-31 11:26:10",
+        "price": "1",
+        "amount": "0",
+        "volume": "0",
+        "dominance": "2"
+    },
+    {
+        "created_at": "2018-08-31 10:26:14",
+        "price": "1",
+        "amount": "1",
+        "volume": "1",
+        "dominance": "1"
+    }
+]
+```
+**data introdyction**
+
+```
+[
+    {
+        "created_at": creation time,
+        "price": price,
+        "amount": amount of token,
+        "volume": trading volume of token,
+        "dominance": dominance 1buyer 2seller
+    }
+]
+```
+## <span id='getDataOfTradesLatest'>get latest data of trades of single symbol</span>
+### POST /api_market/getDataOfTradesLatest
+**request parameter**
+
+Parameter name | essential or not | data type | description | default |range
+---|---|---|---|---|---
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100
+market | yes | string | market | | 
+token | yes | string | token name | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "data": [
+            {
+                "id": 1,
+                "created_at": "2018-08-31 10:26:14",
+                "price": "1",
+                "amount": "1",
+                "dominance": "1"
+            },
+            {
+                "id": 2,
+                "created_at": "2018-08-31 10:26:14",
+                "price": "1",
+                "amount": "1",
+                "dominance": "1"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+    "data": [
+      {
+        "id": completed id,
+        "price": price,
+        "amount": amount of token,
+        "dominance": dominance,
+        "created_at": creation time
+      }
+   ]
+```
+## <span id='depth'>deep market analysis of single symbol</span>
+### POST /api_market/market/depth
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+market | yes | string | market | | 
+token | yes | string | token name | | 
+**respond parameter**
+
+```
+{
+    "status": "ok",
+    "ts": "1536551031108",
+    "tick": {
+        "bids": [
+            [
+                "2.8",
+                "6.32"
+            ],
+            [
+                "2.77",
+                "6.72"
+            ]
+        ],
+        "asks": [
+            [
+                "5.6",
+                "2.3"
+            ]
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+{
+        "bids": [
+            [
+                "2.8",   //price
+                "6.32"   //amount
+            ],
+            [
+                "2.77",  //price
+                "6.72"   //amount
+            ]
+        ],
+        "asks": [
+            [
+                "5.6",   //price
+                "2.3"    //amount
+            ]
+        ]
+}
+```
+## <span id='placeOrder'>place order
+### POST /api_market/placeOrder
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+market_type | yes | string | market type | | 1
+market | yes | string | market | | 
+token | yes | string | token name | | 
+type | yes | string | buy/sell | | 1buy 2sell 
+price | yes | string | price | | 
+amount | yes | string | amount | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "id": 1,
+        "status": 1,
+        "order_no": "2018090313134038386500017289",
+        "type": "1",
+        "market_type": "1",
+        "account_id": 6,
+        "org_id": 12,
+        "user_id": 1,
+        "market": "BTC",
+        "token": "ETH",
+        "price": "0.05",
+        "amount": "1",
+        "volume": "0.05",
+        "matched_amount": "0",
+        "matched_volume": "0",
+        "avg_price":"0",
+        "created_at": "2018-09-03 13:13:40",
+        "updated_at": "2018-09-03 13:13:40"
+    }
+}
+```
+**data introduction**
+
+```
+    "data": {
+        "id": order id,
+        "status": status 0canceled 1created 2matching 3completed,
+        "order_no": order number,
+        "type": type 1buy 2sell,
+        "market_type": market type  value for now can be 1,
+        "account_id_from": payment account id',
+        "account_id_to": recipient account id',
+        "org_id": organization id,
+        "user_id": user id,
+        "market": market,
+        "token": token name,
+        "price": price,
+        "amount": amount of token,
+        "volume": trading volume of token,
+        "matched_amount": matched amount of token,
+        "matched_volume": match trading volume of token,
+        "avg_price": average price of match part of token,
+        "created_at": creation time,
+        "updated_at": update time
+    }
+```
+## <span id='batchPlaceOrder'>place batch orders</span>
+### POST /api_market/batchPlaceOrder
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+data | yes | array | array of orders | | 
+**request parameter introduction**
+```
+data = [
+    [
+        'market_type' => 1, //market type  value is 1
+        'market' => 'USDT', //market  
+        'token' => 'ETH',   //token name
+        'type' => 1,        //type 1buy 2sell
+        'price' => '100',   //price
+        'amount' => '1'     //amount
+    ],
+    [
+        'market_type' => 1,
+        'market' => 'USDT',
+        'token' => 'BTC',
+        'type' => 1,
+        'price' => '100',
+        'amount' => '1'
+    ]
+]
+```
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017289",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:40",
+                "updated_at": "2018-09-03 13:13:40"
+            },
+            {
+                "id": 2,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017299",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:42",
+                "updated_at": "2018-09-03 13:13:42"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+    "data": {
+        "id": 订单id,
+        "status": status 0canceled 1created 2matching 3completed,
+        "order_no": order number,
+        "type": type 1buy 2sell,
+        "market_type": market type  value for now is 1,
+        "account_id_from": payment account id’,
+        "account_id_to": recipient account id’,
+        "org_id": organization id,
+        "user_id": user id,
+        "market": market,
+        "token": token name,
+        "price": price,
+        "amount": amount of token,
+        "volume": trading volume of token,
+        "matched_amount": matched amount of token,
+        "matched_volume": matched trading volume of token,
+        "avg_price": average price of the matched part of token,
+        "created_at": creation time,
+        "updated_at": update time
+    }
+```
+## <span id='getOrdersByOrderNo'>track orders by order number</span>
+### POST /api_market/getOrdersByOrderNo
+**request parameter**
+
+parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+arr_order_no | yes | array | status,format：['2018090313134038386500017289','2018090313134038386500017345'] | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017289",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:40",
+                "updated_at": "2018-09-03 13:13:40",
+                "unmatched_amount": "1"
+            },
+            {
+                "id": 2,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017299",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:42",
+                "updated_at": "2018-09-03 13:13:42",
+                "unmatched_amount": "1"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+```
+    "data": {
+        "id": order id,
+        "status": status 0canceled 1created 2matching 3completed,
+        "order_no": order number,
+        "type": type 1buy 2sell,
+        "market_type": market type  value for now is 1,
+        "account_id_from": payment account id',
+        "account_id_to": recipient account id',
+        "org_id": organization id,
+        "user_id": user id,
+        "market": market,
+        "token": token name,
+        "price": token price,
+        "amount": amount of token,
+        "volume": trading volum of token,
+        "matched_amount": matched amount of token,
+        "matched_volume": matched trading volume of token,
+        "unmatched_amount": unmatched amount of token,
+        "avg_price": average price of matched part of token,
+        "created_at": creation time,
+        "updated_at": update time
+    }
+```
+## <span id='cancelOrder'>cancel order</span>
+### POST /api_market/cancelOrder
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+order_nos | yes | json   | order number | | ["2018091315164516313901209422","2018091315164516313901209644"]
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": null
+}
+```
+## <span id='batchCancelOrder'>cancel orders by order number</span>
+### POST /api_market/batchCancelOrder
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+order_nos | yes | array | group of order number | | ['2018090414105069206400047564','2018090414105069206400047211']
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful"
+}
+```
+## <span id='getOrderByOrderNo'>get order by order number</span>
+### POST /api_market/getOrderByOrderNo
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+order_no | yes | string | order number | | 
+**response parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "id": 1,
+        "status": 1,
+        "order_no": "2018090313134038386500017289",
+        "type": "1",
+        "market_type": "1",
+        "account_id": 6,
+        "org_id": 12,
+        "user_id": 1,
+        "market": "BTC",
+        "token": "ETH",
+        "price": "0.05",
+        "amount": "1",
+        "volume": "0.05",
+        "matched_amount": "0",
+        "matched_volume": "0",
+        "avg_price":"0",
+        "created_at": "2018-09-03 13:13:40",
+        "updated_at": "2018-09-03 13:13:40"
+        "unmatched_amount":"0"
+    }
+}
+```
+**data introduction**
+
+```
+    "data": {
+        "id": order id,
+        "status": status 0canceled 1created 2matching 3completed,
+        "order_no": order number,
+        "type": type 1buy 2sell,
+        "market_type": market type  value for now is 1,
+        "account_id_from": payment account id’,
+        "account_id_to": recipient account id',
+        "org_id": organization id,
+        "user_id": user id,
+        "market": market,
+        "token": token name,
+        "price": price,
+        "amount": amount of token,
+        "volume": trading volume of token,
+        "matched_amount": matched amount of token,
+        "matched_volume": matched amount of token,
+        "unmatched_amount": unmatched amount of token,
+        "avg_price": average price of matched part of token,
+        "created_at": creation time,
+        "updated_at": update time
+    }
+```
+## <span id='getOrders'>get list of order</span>
+### POST /api_market/getOrders
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100
+type | no | string | type | | 1buy 2sell 
+market | no | string | market | | 
+token | no | string | token name | | 
+status | no | array | status, format：[0,1,2,3] | | 0canceled 1created 2matching 3completed
+begin_time | no | string | begin time， for example: 2018-08-20 00:00:00； must work with end_time| | 
+end_time | no | string | end time， for example: 2018-08-21 23:59:59；must work with start_time | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017289",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:40",
+                "updated_at": "2018-09-03 13:13:40",
+                "unmatched_amount": "1"
+            },
+            {
+                "id": 2,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017299",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:42",
+                "updated_at": "2018-09-03 13:13:42",
+                "unmatched_amount": "1"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+    "data": {
+        "id": order id,
+        "status": status 0canceled 1created 2matching 3completed,
+        "order_no": order number,
+        "type": type 1buy 2sell,
+        "market_type": market type  value for now is 1,
+        "account_id_from": payment account id',
+        "account_id_to": recipient account id',
+        "org_id": organization id,
+        "user_id": user id,
+        "market": market,
+        "token": token name,
+        "price": price,
+        "amount": amount of token,
+        "volume": volume of token,
+        "matched_amount": matched amount of token,
+        "matched_volume": matched volume of token,
+        "unmatched_amount": unmatched amount of token,
+        "avg_price": average price of matched part of token,
+        "created_at": creation time,
+        "updated_at": update time
+    }
+```
+## <span id='getOrders_unsettled'>get the list of unsettled order</span>
+### POST /api_market/getOrders
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | string | page | | 1~10000
+size | yes | string | orders on each page | | 1~100
+status | no | array | status(1unmatched 2matching) | | [1,2]
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017289",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:40",
+                "updated_at": "2018-09-03 13:13:40",
+                "unmatched_amount": "1"
+            },
+            {
+                "id": 2,
+                "status": 1,
+                "type": 1,
+                "market_type": 1,
+                "order_no": "2018090313134038386500017299",
+                "account_id": 6,
+                "user_id": 1,
+                "org_id": 12,
+                "market": "BTC",
+                "token": "ETH",
+                "price": "0.05",
+                "amount": "1",
+                "volume": "0.05",
+                "matched_amount": "0",
+                "matched_volume": "0",
+                "avg_price":"0",
+                "created_at": "2018-09-03 13:13:42",
+                "updated_at": "2018-09-03 13:13:42",
+                "unmatched_amount": "1"
+            }
+        ]
+    }
+}
+```
+**data说明**
+
+```
+    "data": {
+        "id": order id,
+        "status": status 0canceled 1created 2matching 3completed,
+        "order_no": order number,
+        "type": type 1buy 2sell,
+        "market_type": market type  value for now is 1,
+        "account_id_from":payment account id',
+        "account_id_to": recipient account id',
+        "org_id": organization id,
+        "user_id": user id,
+        "market": market,
+        "token": token name,
+        "price": price,
+        "amount": amount of token,
+        "volume": volume of token,
+        "matched_amount": matched amount of token,
+        "matched_volume": matched amount of token,
+        "unmatched_amount": unmatched amount of token,
+        "avg_price": average price of matched part of token,
+        "created_at": creation time,
+        "updated_at": update time,
+    }
+```
+
+## <span id='getTrades'>get list of completed orders</span>
+### POST /api_market/getTrades
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100
+type | no | string | type | | 1buy 2sell 
+market | no | string | market | | 
+token | no | string | token name | | 
+begin_time | no | string | begin time， example: 2018-08-20 17:59:33； must work with end_time | | 
+end_time | no | string | end time， example: 2018-08-31 17:59:33； must work with start_time | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "trade_no": "2243534656575453445453343423",
+                "buy_order_id": 1,
+                "buy_order_no": "2243534656575453445453343465",
+                "sell_order_id": 1,
+                "sell_order_no": "12135647586799657463241324",
+                "dominance": 1,
+                "buyer_user_id": 1,
+                "seller_user_id": 2,
+                "org_id": 12,
+                "trade_strategy": 1,
+                "market": "ETH",
+                "token": "BTC",
+                "price": "10.00000000",
+                "amount": "1.00000000",
+                "volume": "1.00000000",
+                "created_at": "1970-01-01 08:00:01",
+                "updated_at": "2018-08-29 10:19:12"
+            },
+            {
+                "id": 2,
+                "trade_no": "2243534656575453445453345523",
+                "buy_order_id": 1,
+                "buy_order_no": "2243534656575453445453343472",
+                "sell_order_id": 1,
+                "sell_order_no": "12135647586799657463241367",
+                "dominance": 1,
+                "buyer_user_id": 1,
+                "seller_user_id": 2,
+                "org_id": 12,
+                "trade_strategy": 1,
+                "market": "ETH",
+                "token": "BTC",
+                "price": "10.00000000",
+                "amount": "1.00000000",
+                "volume": "1.00000000",
+                "created_at": "1970-01-01 08:00:01",
+                "updated_at": "2018-08-29 10:19:12"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+        "data": {
+            "id": 1,
+            "trade_no": completed order number,
+            "buy_order_id": buy order id,
+            "buy_order_no": buy order number,
+            "sell_order_id": sell order id,
+            "sell_order_no": sell order number,
+            "dominance": dominance,
+            "buyer_user_id": buyer user id,
+            "seller_user_id": seller user id,
+            "org_id": organization id,
+            "trade_strategy": trade strategy 1 limit order,
+            "market": market,
+            "token": token name,
+            "price": price,
+            "amount": amount of token,
+            "volume": trading volume of token,
+            "created_at": creation time,
+            "updated_at": update time,
+        }
+
+```
+## <span id='getTrades_single'>user single symbol trading record</span>
+### POST /api_market/getTrades
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100
+market | no | string | market | | 
+token | no | string | token name | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "trade_no": "2243534656575453445453343423",
+                "buy_order_id": 1,
+                "buy_order_no": "2243534656575453445453343465",
+                "sell_order_id": 1,
+                "sell_order_no": "12135647586799657463241324",
+                "dominance": 1,
+                "buyer_user_id": 1,
+                "seller_user_id": 2,
+                "org_id": 12,
+                "trade_strategy": 1,
+                "market": "ETH",
+                "token": "BTC",
+                "price": "10.00000000",
+                "amount": "1.00000000",
+                "volume": "1.00000000",
+                "created_at": "1970-01-01 08:00:01",
+                "updated_at": "2018-08-29 10:19:12"
+            },
+            {
+                "id": 2,
+                "trade_no": "2243534656575453445453345523",
+                "buy_order_id": 1,
+                "buy_order_no": "2243534656575453445453343472",
+                "sell_order_id": 1,
+                "sell_order_no": "12135647586799657463241367",
+                "dominance": 1,
+                "buyer_user_id": 1,
+                "seller_user_id": 2,
+                "org_id": 12,
+                "trade_strategy": 1,
+                "market": "ETH",
+                "token": "BTC",
+                "price": "10.00000000",
+                "amount": "1.00000000",
+                "volume": "1.00000000",
+                "created_at": "1970-01-01 08:00:01",
+                "updated_at": "2018-08-29 10:19:12"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+        "data": {
+            "id": 1,
+            "trade_no": completed order number,
+            "buy_order_id": buy order id,
+            "buy_order_no": buy order number,
+            "sell_order_id": sell order id,
+            "sell_order_no": sell order number,
+            "dominance": dominance,
+            "buyer_user_id": buyer user id,
+            "seller_user_id": seller user id,
+            "org_id": organization id,
+            "trade_strategy": trade strategy  1 limit order,
+            "market": market,
+            "token": token name,
+            "price": price,
+            "amount": amount of token,
+            "volume": trading volume of token,
+            "created_at": creation time,
+            "updated_at": update time,
+        }
+
+```
+## <span id='searchDepositList'>search list of deposit</span>
+### POST /api_market/searchDepositList
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100 
+token | yes | string | token name, can be empty | | 
+begin_time | yes | string | begin time， example: 2018-08-20 17:59:33，can be empty；must work with end_time | | 
+end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empty; must work with begin_time | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "ok",
+    "data": {
+        "data": [
+            {
+                "id": 1,
+                "user_id": 1,
+                "org_id": 12,
+                "account_id": 1,
+                "token": "BTC",
+                "amount": "1",
+                "blockchain_tx_id": "ardtyuijuytredsasdfg",
+                "deposit_no": "123456789765432133453",
+                "address": "aSDFGUIYTREWAaertyrewasSDFGHJK",
+                "confirm_count": 0,
+                "status": 1,
+                "created_at": "2018-09-03 17:23:20",
+                "updated_at": "2018-09-03 17:24:24"
+            },
+            {
+                "id": 2,
+                "user_id": 1,
+                "org_id": 12,
+                "account_id": 1,
+                "token": "BTC",
+                "amount": "2",
+                "blockchain_tx_id": "Awedtyuiuyfgdsa",
+                "deposit_no": "345678985432132446577",
+                "address": "asertyuiouytredasdrtyuiuytfdssasdfgh",
+                "confirm_count": 12,
+                "status": 5,
+                "created_at": "2018-09-03 17:24:18",
+                "updated_at": "2018-09-03 17:24:18"
+            }
+        ],
+        "count": 2
+    }
+```
+**data introduction：**
+```
+        "data": {
+            "id": deposit order id,
+            "user_id": user id,
+            "org_id": organization id,
+            "account_id": account id,
+            "token": token name,
+            "amount": amount,
+            "blockchain_tx_id": txid,
+            "deposit_no": deposit order number,
+            "address": deposit address,
+            "confirm_count": confirm count,
+            "status": status 1created 5completed,
+            "created_at": creation time,
+            "updated_at": update time,
+        }
+```
+## <span id='searchWithdrawalList'>search list of withdraw</span>
+### POST /api_market/searchWithdrawalList
+**request parameter**
+
+Parameter name | essential of not | data type | description | default | range
+---|---|---|---|---|---
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100
+token | yes | string | token name, can be empty | | 
+begin_time | yes | string | begin time， example: 2018-08-20 17:59:33，can be empty ；must work with end_time | | 
+end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empty ； must work with begin_time | | 
+**respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "ok",
+    "data": {
+        "data": [
+            {
+                "id": 1,
+                "user_id": 1,
+                "org_id": 12,
+                "account_id": 6,
+                "fee_account_id": 3,
+                "token": "BTC",
+                "fee_token": "BTC",
+                "protocol": 2,
+                "amount": "",
+                "apply_amount": "1",
+                "blockchain_tx_id": null,
+                "network_fee": "0.01",
+                "withdrawal_no": "2018090317160306293300011976",
+                "address_to": "1QT6UzFLZHtQKhWqUEXJgPWY1j5QevxfRk",
+                "address_from": "ertyuiytrewrtyui987654ewsdftyu876t5rdsf1s",
+                "fee_address": "ertyuiytrewrtyui987654ewsdftyu876t5rdsf1s",
+                "reason": null,
+                "confirm_count": 0,
+                "status": 1,
+                "created_at": "2018-09-03 17:16:03",
+                "updated_at": "2018-09-03 17:16:03"
+            }
+        ],
+        "count": 1
+    }
+```
+**data introduction：**
+```
+        "data": {
+            "id": withdraw order id,
+            "user_id": user id,
+            "org_id": organization id,
+            "account_id": account id,
+            "fee_account_id": fee account id,
+            "token": token name,
+            "fee_token": fee token name,
+            "protocol": protocal,
+            "amount": withdraw amount,
+            "apply_amount": applied amount,
+            "blockchain_tx_id": txid,
+            "network_fee": network fee,
+            "withdrawal_no": withdraw order number,
+            "address_to": address to,
+            "address_from": address from,
+            "fee_address": fee address,
+            "reason": auditing reason,
+            "confirm_count": confirm count,
+            "status": status 0not audited 1audited 2wallet deployed 3mining fee generated 4first block generated 5completed 6auditing failed 7cancel,
+            "created_at": creation time,
+            "updated_at":update time,
+        }
+```
