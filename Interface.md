@@ -3,24 +3,24 @@
 Interface type | request method | description
 ---|--- |---
 asset | <a href="#get-balance">POST /api_market/getBalance</a> | get balance
-trading pairs | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | token precision
-market condition | <a href="#apiKline">GET /api_market/apiKline</a> | K line
-market condition | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
-Market condition | <a href="#trade">GET /rtdata/symbol/trade.json</a> | latest trade record of single symbol
-Market condition | <a href="#getDataOfTradesLatest">POST /api_market/getDataOfTradesLatest</a> | list of trade record of single symbol
-Market condition | <a href="#depth">POST /api_market/market/depth</a> | deep condition of market (single symbol)
-User order information | <a href="#placeOrder">POST /api_market/placeOrder</a> | place order
-User order information | <a href="#batchPlaceOrder">POST /api_market/batchPlaceOrder</a> | place batch orders
-User order information | <a href="#getOrdersByOrderNo">POST /api_market/getOrdersByOrderNo</a> | get list of orders by order number
-User order information | <a href="#cancelOrder">POST /api_market/cancelOrder</a> | cancel order
-User order information | <a href="#batchCancelOrder">POST /api_market/batchCancelOrder </a>| cancel batch orders by order numbers (pause) 
-User order information | <a href="#getOrderByOrderNo">POST /api_market/getOrderByOrderNo</a> | get order by order number
-User order information | <a href="#getOrders">POST /api_market/getOrders</a> | get list of user orders
-User order information | <a href="#getOrders_unsettled">POST /api_market/getOrders</a> | get list of uncompleted oders  
-User order information | <a href="#getTrades">POST /api_market/getTrades</a> | get list of completed orders
-User order information | <a href="#getTrades_single">POST /api_market/getTrades</a> |get list of trades of single symbol
-Deposit and withdraw | <a href="#searchDepositlList">POST /api_market/searchDepositlList</a> | search deposit list
-Deposit and withdraw | <a href="#searchWithdrawlList">POST /api_market/searchWithdrawlList</a> | search withdraw list
+trading pairs | <a href="#get-token-precision">POST /api_market/getTokenPrecision</a> | token precision
+market condition | <a href="#K-line">GET /api_market/apiKline</a> | K line
+market condition | <a href="#get-24hr-price-for-all-symbles">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
+Market condition | <a href="#the-latest-completed-order-of-single-symbol">GET /rtdata/symbol/trade.json</a> | latest trade record of single symbol
+Market condition | <a href="#get-latest-data-of-trades-of-single-symbol">POST /api_market/getDataOfTradesLatest</a> | list of trade record of single symbol
+Market condition | <a href="#deep-market-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep condition of market (single symbol)
+User order information | <a href="#place-order">POST /api_market/placeOrder</a> | place order
+User order information | <a href="#place-batch-orders">POST /api_market/batchPlaceOrder</a> | place batch orders
+User order information | <a href="#track-orders-by-order-number">POST /api_market/getOrdersByOrderNo</a> | get list of orders by order number
+User order information | <a href="#cancel-order">POST /api_market/cancelOrder</a> | cancel order
+User order information | <a href="#cancel-orders-by-order-number">POST /api_market/batchCancelOrder </a>| cancel batch orders by order numbers (pause) 
+User order information | <a href="#get-order-by-order-number">POST /api_market/getOrderByOrderNo</a> | get order by order number
+User order information | <a href="#get-list-of-order">POST /api_market/getOrders</a> | get list of user orders
+User order information | <a href="#get-the-list-of-unsettled-order">POST /api_market/getOrders</a> | get list of uncompleted oders  
+User order information | <a href="#get-list-of-completed-orders">POST /api_market/getTrades</a> | get list of completed orders
+User order information | <a href="#user-single-symbol-trading-record">POST /api_market/getTrades</a> |get list of trades of single symbol
+Deposit and withdraw | <a href="#search-list-of-deposit">POST /api_market/searchDepositlList</a> | search deposit list
+Deposit and withdraw | <a href="#search-list-of-withdraw">POST /api_market/searchWithdrawlList</a> | search withdraw list
 ## <span id='getBalance'>get balance</span>
 ### POST /api_market/getBalance
 **request parameter**
