@@ -117,6 +117,7 @@ time_type | yes | string | K line type | | 1、5、10、15、30、60、240、144
 market | yes | string | market | | 
 token | yes | string | token name | | 
 limit | yes | string | limit amount | | 
+
 **respond parameter**
 
 ```
@@ -125,6 +126,7 @@ limit | yes | string | limit amount | |
     "msg": "success",
     "data": [
         {
+            "amount": "1",
             "c_price": "100",
             "o_price": "100",
             "min_price": "100",
@@ -148,6 +150,7 @@ limit | yes | string | limit amount | |
 ```
     "data": [
         {
+            "amount": trading volume,
             "c_price": closing price,
             "o_price": opening price,
             "min_price": lowest price,
@@ -159,6 +162,7 @@ limit | yes | string | limit amount | |
 ```
 ## <span id='getTradeLists'>get 24hr price for all symbles</span>
 ### GET /rt/getTradeLists
+
 **request parameter**
 
 **respond parameter**
@@ -167,19 +171,214 @@ limit | yes | string | limit amount | |
     "code": 0,
     "msg": "success",
     "data": {
-        "USDT": [
-            {
-                "vol": "7.345",
-                "market": "USDT",
-                "token": "ONT",
-                "amount": "2",
-                "currency": {
-                    "KRW": "2638.4784009881"
+        "main": {
+            "USDT": [
+                {
+                    "id": 10,
+                    "vol": "27337458.015767",
+                    "market": "USDT",
+                    "market_as": "USDT",
+                    "token": "BTC",
+                    "token_as": "BTC",
+                    "amount": "3826.3038",
+                    "max_price": "8002.4452",
+                    "min_price": "5075.06",
+                    "open_price": "6799",
+                    "is_up": "-1",
+                    "prev_price": "6634.66",
+                    "p_precision": "4",
+                    "n_precision": "4",
+                    "currency": {
+                        "CNY": "45768.321",
+                        "KRW": "7447036.4739"
+                    },
+                    "latest_price": "6633.09",
+                    "percent_change": "-0.1348463208"
                 },
-                "max_price": "5",
-                "min_price": "2.345",
-                "latest_price": "2.345",
-                "percent_change": "0.1725"
+                {
+                    "id": 11,
+                    "vol": "607.3851",
+                    "market": "USDT",
+                    "market_as": "USDT",
+                    "token": "ETH",
+                    "token_as": "ETH",
+                    "amount": "2.23",
+                    "max_price": "272.37",
+                    "min_price": "272.37",
+                    "open_price": "272.37",
+                    "is_up": "1",
+                    "prev_price": "228.84",
+                    "p_precision": "4",
+                    "n_precision": "4",
+                    "currency": {
+                        "CNY": "1876.6293",
+                        "KRW": "305349.349473"
+                    },
+                    "latest_price": "272.37",
+                    "percent_change": "0.1902202412"
+                }
+            ],
+            "ETH": [
+                {
+                    "id": 14,
+                    "vol": "0",
+                    "market": "ETH",
+                    "market_as": "ETH",
+                    "token": "QTUM",
+                    "token_as": "QTUM",
+                    "amount": "0",
+                    "max_price": "0.0212",
+                    "min_price": "0.0212",
+                    "open_price": "0.0212",
+                    "is_up": "-1",
+                    "prev_price": "0.0222",
+                    "p_precision": "8",
+                    "n_precision": "4",
+                    "currency": {
+                        "CNY": "16.512424185",
+                        "KRW": "2658.6213073839"
+                    },
+                    "latest_price": "0.0212",
+                    "percent_change": "0"
+                }
+            ]
+        },
+        "hot": [
+            {
+                "id": 14,
+                "vol": "0",
+                "market": "ETH",
+                "market_as": "ETH",
+                "token": "QTUM",
+                "token_as": "QTUM",
+                "amount": "0",
+                "max_price": "0.0212",
+                "min_price": "0.0212",
+                "open_price": "0.0212",
+                "is_up": "-1",
+                "prev_price": "0.0222",
+                "p_precision": "8",
+                "n_precision": "4",
+                "currency": {
+                        "CNY": "16.512424185",
+                    "KRW": "2658.6213073839"
+                },
+                "latest_price": "0.0212",
+                "percent_change": "0"
+            },
+            {
+                "id": 10,
+                "vol": "27337458.015767",
+                "market": "USDT",
+                "market_as": "USDT",
+                "token": "BTC",
+                "token_as": "BTC",
+                "amount": "3826.3038",
+                "max_price": "8002.4452",
+                "min_price": "5075.06",
+                "open_price": "6799",
+                "is_up": "-1",
+                "prev_price": "6634.66",
+                "p_precision": "4",
+                "n_precision": "4",
+                "currency": {
+                        "CNY": "45768.321",
+                    "KRW": "7447036.4739"
+                },
+                "latest_price": "6633.09",
+                "percent_change": "-0.1348463208"
+            }
+        ],
+        "by_percent":[
+            {
+                "id": 11,
+                "vol": "607.3851",
+                "market": "USDT",
+                "market_as": "USDT",
+                "token": "ETH",
+                "token_as": "ETH",
+                "amount": "2.23",
+                "max_price": "272.37",
+                "min_price": "272.37",
+                "open_price": "272.37",
+                "is_up": "1",
+                "prev_price": "228.84",
+                "p_precision": "4",
+                "n_precision": "4",
+                "currency": {
+                    "CNY": "1876.6293",
+                    "KRW": "305349.349473"
+                },
+                "latest_price": "272.37",
+                "percent_change": "0.1902202412"
+            },
+            {
+                "id": 32,
+                "vol": "0.5769332",
+                "market": "ETH",
+                "market_as": "ETH",
+                "token": "ONT",
+                "token_as": "ONT",
+                "amount": "4",
+                "max_price": "0.1442333",
+                "min_price": "0.1442333",
+                "open_price": "0.1442333",
+                "is_up": "1",
+                "prev_price": "0.1442",
+                "p_precision": "8",
+                "n_precision": "4",
+                "currency": {
+                    "CNY": "112.3415769435",
+                    "KRW": "18087.8171987879"
+                },
+                "latest_price": "0.1442333",
+                "percent_change": "0.0002309292"
+            }
+        ],
+        "by_time": [
+            {
+                "id": 14,
+                "vol": "0",
+                "market": "ETH",
+                "market_as": "ETH",
+                "token": "QTUM",
+                "token_as": "QTUM",
+                "amount": "0",
+                "max_price": "0.0212",
+                "min_price": "0.0212",
+                "open_price": "0.0212",
+                "is_up": "-1",
+                "prev_price": "0.0222",
+                "p_precision": "8",
+                "n_precision": "4",
+                "currency": {
+                        "CNY": "16.512424185",
+                    "KRW": "2658.6213073839"
+                },
+                "latest_price": "0.0212",
+                "percent_change": "0"
+            },
+            {
+                "id": 10,
+                "vol": "27337458.015767",
+                "market": "USDT",
+                "market_as": "USDT",
+                "token": "BTC",
+                "token_as": "BTC",
+                "amount": "3826.3038",
+                "max_price": "8002.4452",
+                "min_price": "5075.06",
+                "open_price": "6799",
+                "is_up": "-1",
+                "prev_price": "6634.66",
+                "p_precision": "4",
+                "n_precision": "4",
+                "currency": {
+                    "CNY": "45768.321",
+                    "KRW": "7447036.4739"
+                },
+                "latest_price": "6633.09",
+                "percent_change": "-0.1348463208"
             }
         ]
     }
@@ -188,24 +387,47 @@ limit | yes | string | limit amount | |
 **data introduction**
 
 ```
-"USDT": [ //trading section
-            {
-                "vol": trading volume,
-                "market": market,
-                "token": token name,
-                "amount": amount completed,
-                "currency": { //price according to fiat currency
-                    "KRW": KRW
-                },
-                "max_price": highest price,
-                "min_price": lowest price,
-                "latest_price": latest price,
-                "percent_change": percentage change
-            }
-        ]
+{
+    "code":0,
+    "msg":"success",
+    "data"{
+        "main":{
+            "USDT":[ 交易区
+                {
+                    "id": id,
+                    "vol": trade volume,
+                    "market": market name,
+                    "market_as": market display name,
+                    "token": token name,
+                    "token_as": token display name,
+                    "amount": trade amount,
+                    "max_price": max price,
+                    "min_price": min price,
+                    "open_price": open price,
+                    "is_up": ups and downs 1up -1down,
+                    "prev_price": prev price,
+                    "p_precision": price precision,
+                    "n_precision": amount precision,
+                    "currency": { fiat reference，
+                        "CNY":
+                        "KRW":
+                    },
+                    "latest_price": latest price,
+                    "percent_change": ups and downs
+                }
+            ],
+            "ETH":[
+            ]
+        },
+        "hot":[],the four most traded pairs
+        "by_percent":[],the four biggest ups and downs traded pairs
+        "by_time":[],the latest online traded pair
+    }
+}
 ```
 ## <span id='trade'>the latest completed order of single symbol</span>
 ### GET /rtdata/symbol/trade.json
+
 **request parameter**
 
 **respond parameter**
@@ -251,6 +473,7 @@ page | yes | string | page number | | 1~10000
 size | yes | string | orders on each page | | 1~100
 market | yes | string | market | | 
 token | yes | string | token name | | 
+
 **respond parameter**
 
 ```
@@ -292,12 +515,14 @@ token | yes | string | token name | |
 ```
 ## <span id='depth'>deep market analysis of single symbol</span>
 ### POST /api_market/market/depth
+
 **request parameter**
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 market | yes | string | market | | 
 token | yes | string | token name | | 
+
 **respond parameter**
 
 ```
@@ -348,6 +573,7 @@ token | yes | string | token name | |
 ```
 ## <span id='placeOrder'>place order
 ### POST /api_market/placeOrder
+
 **request parameter**
 
 Parameter name | essential or not | data type | description | default | range
@@ -358,6 +584,7 @@ token | yes | string | token name | |
 type | yes | string | buy/sell | | 1buy 2sell 
 price | yes | string | price | | 
 amount | yes | string | amount | | 
+
 **respond parameter**
 
 ```
@@ -418,27 +645,7 @@ amount | yes | string | amount | |
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 data | yes | array | array of orders | | 
-**request parameter introduction**
-```
-data = [
-    [
-        'market_type' => 1, //market type  value is 1
-        'market' => 'USDT', //market  
-        'token' => 'ETH',   //token name
-        'type' => 1,        //type 1buy 2sell
-        'price' => '100',   //price
-        'amount' => '1'     //amount
-    ],
-    [
-        'market_type' => 1,
-        'market' => 'USDT',
-        'token' => 'BTC',
-        'type' => 1,
-        'price' => '100',
-        'amount' => '1'
-    ]
-]
-```
+
 **respond parameter**
 
 ```
@@ -524,6 +731,7 @@ data = [
 parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 arr_order_no | yes | array | status,format：['2018090313134038386500017289','2018090313134038386500017345'] | | 
+
 **respond parameter**
 
 ```
@@ -579,6 +787,7 @@ arr_order_no | yes | array | status,format：['2018090313134038386500017289','20
     }
 }
 ```
+
 **data introduction**
 ```
     "data": {
@@ -606,11 +815,13 @@ arr_order_no | yes | array | status,format：['2018090313134038386500017289','20
 ```
 ## <span id='cancelOrder'>cancel order</span>
 ### POST /api_market/cancelOrder
+
 **request parameter**
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 order_nos | yes | json   | order number | | ["2018091315164516313901209422","2018091315164516313901209644"]
+
 **respond parameter**
 
 ```
@@ -627,6 +838,7 @@ order_nos | yes | json   | order number | | ["2018091315164516313901209422","201
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 order_nos | yes | array | group of order number | | ['2018090414105069206400047564','2018090414105069206400047211']
+
 **respond parameter**
 
 ```
@@ -711,6 +923,7 @@ token | no | string | token name | |
 status | no | array | status, format：[0,1,2,3] | | 0canceled 1created 2matching 3completed
 begin_time | no | string | begin time， for example: 2018-08-20 00:00:00； must work with end_time| | 
 end_time | no | string | end time， for example: 2018-08-21 23:59:59；must work with start_time | | 
+
 **respond parameter**
 
 ```
@@ -801,6 +1014,7 @@ Parameter name | essential or not | data type | description | default | range
 page | yes | string | page | | 1~10000
 size | yes | string | orders on each page | | 1~100
 status | no | array | status(1unmatched 2matching) | | [1,2]
+
 **respond parameter**
 
 ```
@@ -896,6 +1110,7 @@ market | no | string | market | |
 token | no | string | token name | | 
 begin_time | no | string | begin time， example: 2018-08-20 17:59:33； must work with end_time | | 
 end_time | no | string | end time， example: 2018-08-31 17:59:33； must work with start_time | | 
+
 **respond parameter**
 
 ```
@@ -984,6 +1199,7 @@ page | yes | string | page number | | 1~10000
 size | yes | string | orders on each page | | 1~100
 market | no | string | market | | 
 token | no | string | token name | | 
+
 **respond parameter**
 
 ```
@@ -1073,6 +1289,7 @@ size | yes | string | orders on each page | | 1~100
 token | yes | string | token name, can be empty | | 
 begin_time | yes | string | begin time， example: 2018-08-20 17:59:33，can be empty；must work with end_time | | 
 end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empty; must work with begin_time | | 
+
 **respond parameter**
 
 ```
@@ -1144,6 +1361,7 @@ size | yes | string | orders on each page | | 1~100
 token | yes | string | token name, can be empty | | 
 begin_time | yes | string | begin time， example: 2018-08-20 17:59:33，can be empty ；must work with end_time | | 
 end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empty ； must work with begin_time | | 
+
 **respond parameter**
 
 ```
