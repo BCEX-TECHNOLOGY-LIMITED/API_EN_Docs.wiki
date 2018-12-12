@@ -6,7 +6,7 @@ asset | <a href="#get-balance">POST /api_market/getBalance</a> | get balance
 trading pairs | <a href="#get-token-precision">POST /api_market/getTokenPrecision</a> | token precision
 market condition | <a href="#K-line">GET /api_market/apiKline</a> | K line
 market condition | <a href="#get-24hr-price-for-all-symbles">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
-Market condition | <a href="#the-latest-completed-order-of-single-symbol">GET http://static.exas.ai/api.q.bcex.top/rtdata/symbol/trade.json</a> | latest trade record of single symbol
+Market condition | <a href="#the-latest-completed-order-of-single-symbol">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | latest trade record of single symbol
 Market condition | <a href="#get-latest-data-of-trades-of-single-symbol">POST /api_market/getDataOfTradesLatest</a> | list of trade record of single symbol
 Market condition | <a href="#deep-market-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep condition of market (single symbol)
 User order information | <a href="#place-order">POST /api_market/placeOrder</a> | place order
@@ -429,10 +429,13 @@ limit | yes | string | limit amount | |
 }
 ```
 ## <span id='trade'>the latest completed order of single symbol</span>
-### GET http://static.exas.ai/api.q.bcex.top/rtdata/symbol/trade.json
+### GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json
 
 **request parameter**
-
+For example：
+```
+http://static.exas.ai/www.exas.ai/rtdata/USDT_BTC/trade.json
+```
 **respond parameter**
 
 ```
