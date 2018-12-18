@@ -25,6 +25,7 @@ Deposit and withdraw | <a href="#search-withdraw-list">POST /api_market/searchWi
 ## <span id='getBalance'>get balance</span>
 ### POST /api_market/getBalance
 **request parameter**
+
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 page | yes | string | page number | | 1~10000
@@ -124,6 +125,7 @@ size | yes | string | orders on each page | | 1~100
 ## <span id='apiKline'>K line</span>
 ### GET /api_market/apiKline
 **request parameter**
+
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 time_type | yes | string | K line type | | 1、5、10、15、30、60、240、1440、10080、43200 
@@ -441,8 +443,9 @@ limit | yes | string | limit amount | |
 ### GET /api_market/getLatestTradeByPair
 
 **request parameter**
+
 Parameter name | essential or not | data type | description | default |range
----|---|---|---|---|------|---|---|---|---|---
+---|---|---|---|---|---
 market | Yes | string | Market | | 
 token | Yes | string | token name | | 
 
@@ -481,6 +484,7 @@ token | Yes | string | token name | |
 ## <span id='getDataOfTradesLatest'>get latest data of trades of single symbol</span>
 ### POSt /api_market/getDataOfTradesLatest
 **request parameter**
+
 Parameter name | essential or not | data type | description | default |range
 ---|---|---|---|---|---
 page | yes | string | page number | | 1~10000
@@ -529,6 +533,7 @@ token | yes | string | token name | |
 ## <span id='depth'>market deep analysis of single symbol</span>
 ### GET /api_market/market/depth
 **request parameter**
+
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 market | yes | string | market | | 
@@ -578,6 +583,7 @@ token | yes | string | token name | |
 ## <span id='depth'>token price information of single sympol </span>
 ### GET /api_market/getLatestPrice
 **request parameter**
+
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 market | yes | string | market | | 
@@ -656,6 +662,7 @@ token | yes | string | token name | |
 ## place order
 ### POST /api_market/placeOrder
 **request parameter**
+
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 market_type | yes | string | market type | | 1
