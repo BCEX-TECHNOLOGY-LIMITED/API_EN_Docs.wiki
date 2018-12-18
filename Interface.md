@@ -1,34 +1,34 @@
-## Interface list
+## interface list
 
 Interface type | request method | description
 ---|--- |---
 asset | <a href="#get-balance">POST /api_market/getBalance</a> | get balance
-trading pairs | <a href="#get-token-precision">POST /api_market/getTokenPrecision</a> | token precision
-market condition | <a href="#K-line">GET /api_market/apiKline</a> | K line
-market condition | <a href="#get-24hr-price-for-all-symbles">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols. 
-Market condition | <a href="#the-latest-completed-order-of-single-symbol">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | latest trade record of single symbol
-Market condition | <a href="#get-latest-data-of-trades-of-single-symbol">POST /api_market/getDataOfTradesLatest</a> | list of trade record of single symbol
-Market condition | <a href="#deep-market-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep condition of market (single symbol)
+trading pairs | <a href="#token-precision">POST /api_market/getTokenPrecision</a> | token precision
+market condition | <a href="#K-line">GET /api_market/apiKline</a> | K-Line
+market condition | <a href="#get-24hr-price-for-all-symbles">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols
+Market condition | <a href="#single-symbol-latest-trading-record">GET /api_market/getLatestTradeByPair</a> | latest trade record of single symbol
+Market condition | <a href="#get-latest-data-of-trades-of-single-symbol">POST /api_market/getDataOfTradesLatest</a> | get latest data of trades of single symbol
+Market condition | <a href="#market-deep-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep
+Market condition | <a href="#token-price-information-of-single-sympol">GET /api_market/getLatestPrice</a> | token price information of single sympol
 User order information | <a href="#place-order">POST /api_market/placeOrder</a> | place order
 User order information | <a href="#place-batch-orders">POST /api_market/batchPlaceOrder</a> | place batch orders
-User order information | <a href="#track-orders-by-order-number">POST /api_market/getOrdersByOrderNo</a> | get list of orders by order number
+User order information | <a href="#track-orders-by-order-number">POST /api_market/getOrdersByOrderNo</a> | track orders by order number
 User order information | <a href="#cancel-order">POST /api_market/cancelOrder</a> | cancel order
-User order information | <a href="#cancel-orders-by-order-number">POST /api_market/batchCancelOrder </a>| cancel batch orders by order numbers (pause) 
+User order information | <a href="#cancel-batch-orders-by-order-numbers">POST /api_market/batchCancelOrder </a>| cancel batch orders by order numbers 
 User order information | <a href="#get-order-by-order-number">POST /api_market/getOrderByOrderNo</a> | get order by order number
 User order information | <a href="#get-list-of-order">POST /api_market/getOrders</a> | get list of user orders
 User order information | <a href="#get-the-list-of-unsettled-order">POST /api_market/getOrders</a> | get list of uncompleted oders  
 User order information | <a href="#get-list-of-completed-orders">POST /api_market/getTrades</a> | get list of completed orders
 User order information | <a href="#user-single-symbol-trading-record">POST /api_market/getTrades</a> |get list of trades of single symbol
-Deposit and withdraw | <a href="#search-list-of-deposit">POST /api_market/searchDepositlList</a> | search deposit list
-Deposit and withdraw | <a href="#search-list-of-withdraw">POST /api_market/searchWithdrawlList</a> | search withdraw list
+Deposit and withdraw | <a href="#search-deposit-list">POST /api_market/searchDepositlList</a> | search deposit list
+Deposit and withdraw | <a href="#search-withdraw-list">POST /api_market/searchWithdrawlList</a> | search withdraw list
 ## <span id='getBalance'>get balance</span>
 ### POST /api_market/getBalance
 **request parameter**
-
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-page | yes | int | page number | | 1~10000
-size | yes | int | orders on each page | | 1~100
+page | yes | string | page number | | 1~10000
+size | yes | string | orders on each page | | 1~100
 
 **respond parameter**
 
@@ -43,7 +43,6 @@ size | yes | int | orders on each page | | 1~100
                 "user_id": 1,
                 "org_id": 12,
                 "token": "BTC",
-                "token_as": "BTC",
                 "usable": "0",
                 "locked": "0",
                 "total": "0"
@@ -52,7 +51,6 @@ size | yes | int | orders on each page | | 1~100
                 "user_id": 1,
                 "org_id": 12,
                 "token": "ETH",
-                "token_as": "ETH",
                 "usable": "0",
                 "locked": "0",
                 "total": "0"
@@ -69,38 +67,51 @@ size | yes | int | orders on each page | | 1~100
                 "user_id": user id,
                 "org_id": organization id,
                 "token": token name,
-                "token_as": token display name,
                 "usable": usable asset,
                 "locked": locked asset,
                 "total": total asset
             }
         ]
 ```
-## <span id='getTokenPrecision'>get token precision<span>
+## <span id='getTokenPrecision'>token precision<span>
 ### POST /api_market/getTokenPrecision
 **request parameter**
 
 **respond parameter**
-
 ```
 {
-    "USDT": {
-        "phy_precision": 8,
-        "calc_precision": 8,
-        "biz_precision": 4
-    },
-    "BTC": {
-        "phy_precision": 8,
-        "calc_precision": 8,
-        "biz_precision": 4
-    },
-    "ETH": {
-        "phy_precision": 8,
-        "calc_precision": 8,
-        "biz_precision": 4
+    "code": 0,
+    "msg": "Operational success",
+    "data": {
+        "BTC": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "ETH": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "EOS": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "USDT": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "QTUM": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        }
     }
 }
 ```
+
 **data introduction：**
 
 ```
@@ -113,14 +124,12 @@ size | yes | int | orders on each page | | 1~100
 ## <span id='apiKline'>K line</span>
 ### GET /api_market/apiKline
 **request parameter**
-
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 time_type | yes | string | K line type | | 1、5、10、15、30、60、240、1440、10080、43200 
 market | yes | string | market | | 
 token | yes | string | token name | | 
 limit | yes | string | limit amount | | 
-
 **respond parameter**
 
 ```
@@ -138,6 +147,7 @@ limit | yes | string | limit amount | |
             "timestamp": 1535618520000
         },
         {
+            "amount": "1",
             "c_price": "100",
             "o_price": "100",
             "min_price": "100",
@@ -165,7 +175,6 @@ limit | yes | string | limit amount | |
 ```
 ## <span id='getTradeLists'>get 24hr price for all symbles</span>
 ### GET /rt/getTradeLists
-
 **request parameter**
 
 **respond parameter**
@@ -395,49 +404,49 @@ limit | yes | string | limit amount | |
     "msg":"success",
     "data"{
         "main":{
-            "USDT":[ 交易区
+            "USDT":[ market
                 {
                     "id": id,
-                    "vol": trade volume,
-                    "market": market name,
+                    "vol": trading volume,
+                    "market": market,
                     "market_as": market display name,
-                    "token": token name,
-                    "token_as": token display name,
-                    "amount": trade amount,
-                    "max_price": max price,
-                    "min_price": min price,
-                    "open_price": open price,
-                    "is_up": ups and downs 1up -1down,
-                    "prev_price": prev price,
+                    "token": token type,
+                    "token_as": token type display name,
+                    "amount": trading amount,
+                    "max_price": highest price,
+                    "min_price": lowest price,
+                    "open_price": opening price,
+                    "is_up": is up or down 1up -1down,
+                    "prev_price": latest price,
                     "p_precision": price precision,
-                    "n_precision": amount precision,
-                    "currency": { fiat reference，
-                        "CNY":
-                        "KRW":
+                    "n_precision": number precision,
+                    "currency": { Issue reference，
+                        "CNY":Chinese Yuan，
+                        "KRW":Korean Won
                     },
                     "latest_price": latest price,
-                    "percent_change": ups and downs
-                }
+                    "percent_change": percent change                 }
             ],
             "ETH":[
             ]
         },
-        "hot":[],the four most traded pairs
-        "by_percent":[],the four biggest ups and downs traded pairs
-        "by_time":[],the latest online traded pair
+        "hot":[],largest four trading pairs according to amount
+        "by_percent":[],largest for trading pairs according to percent change        
+        "by_time":[],latest listing trading pair
     }
 }
+
 ```
-## <span id='trade'>the latest completed order of single symbol</span>
-### GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json
+## <span id='trade'>single symbol latest trading record</span>
+### GET /api_market/getLatestTradeByPair
 
 **request parameter**
-For example：
-```
-http://static.exas.ai/www.exas.ai/rtdata/USDT_BTC/trade.json
-```
-**respond parameter**
+Parameter name | essential or not | data type | description | default |range
+---|---|---|---|---|------|---|---|---|---|---
+market | Yes | string | Market | | 
+token | Yes | string | token name | | 
 
+**respond parameter**
 ```
 [
     {
@@ -456,30 +465,28 @@ http://static.exas.ai/www.exas.ai/rtdata/USDT_BTC/trade.json
     }
 ]
 ```
-**data introdyction**
+**data说明**
 
 ```
 [
     {
-        "created_at": creation time,
+        "created_at": creation time ,
         "price": price,
-        "amount": amount of token,
+        "amount": trading amount of token,
         "volume": trading volume of token,
         "dominance": dominance 1buyer 2seller
     }
 ]
 ```
 ## <span id='getDataOfTradesLatest'>get latest data of trades of single symbol</span>
-### POST /api_market/getDataOfTradesLatest
+### POSt /api_market/getDataOfTradesLatest
 **request parameter**
-
 Parameter name | essential or not | data type | description | default |range
 ---|---|---|---|---|---
 page | yes | string | page number | | 1~10000
 size | yes | string | orders on each page | | 1~100
 market | yes | string | market | | 
 token | yes | string | token name | | 
-
 **respond parameter**
 
 ```
@@ -517,46 +524,37 @@ token | yes | string | token name | |
         "dominance": dominance,
         "created_at": creation time
       }
-   ]
+    ]
 ```
-## <span id='depth'>deep market analysis of single symbol</span>
-### POST /api_market/market/depth
-
+## <span id='depth'>market deep analysis of single symbol</span>
+### GET /api_market/market/depth
 **request parameter**
-
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 market | yes | string | market | | 
 token | yes | string | token name | | 
-
 **respond parameter**
-
 ```
 {
-    "status": "ok",
-    "ts": "1536551031108",
-    "tick": {
-        "bids": [
-            [
-                "2.8",
-                "6.32"
-            ],
-            [
-                "2.77",
-                "6.72"
-            ]
-        ],
-        "asks": [
-            [
-                "5.6",
-                "2.3"
-            ]
-        ]
-    }
+	"code": 0,
+	"msg": "success",
+	"data": {
+		"bids": [
+			["6595.25", "20"],
+			["6595.24", "2.73"],
+			["6595.14", "3.25"],
+			["6594.61", "3.34"],
+		],
+		"asks": [
+			["7713.62", "0.23"],
+			["7712.74", "10.98"],
+			["7712.52", "1.81"],
+			["7712.45", "0.66"],
+		]
+	}
 }
 ```
-**data introduction**
-
+**data introduction*
 ```
 {
         "bids": [
@@ -577,11 +575,87 @@ token | yes | string | token name | |
         ]
 }
 ```
-## <span id='placeOrder'>place order
-### POST /api_market/placeOrder
-
+## <span id='depth'>token price information of single sympol </span>
+### GET /api_market/getLatestPrice
 **request parameter**
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+market | yes | string | market | | 
+token | yes | string | token name | | 
+**respond parameter**
+```
+{
+	"code": 0,
+	"msg": "success",
+	"data": {
+		"buy": {
+			"orders": [{
+				"price": "270.99",
+				"exchange": {
+					"CNY": "6.9",
+					"KRW": "1122.71"
+				},
+				"fiat": "CNY",
+				"percent_change": "",
+				"amount": "2",
+				"matching_amount": "2",
+				"matched_amount": "0"
+			}, {
+				"price": "99",
+				"exchange": {
+					"CNY": "6.9",
+					"KRW": "1122.71"
+				},
+				"fiat": "CNY",
+				"percent_change": "",
+				"amount": "1",
+				"matching_amount": "1",
+				"matched_amount": "0"
+			}],
+			"best_price": "270.99",
+			"max_amount": "2"
+		},
+		"sell": {
+			"orders": [],
+			"best_price": "0",
+			"max_amount": "0"
+		}
+	}
+}
+```
+**data introduction**
 
+```
+{
+	"code": 0,
+	"msg": "success",
+	"data": {
+		"buy": { //buy
+			"orders": [{ // order list
+				"price": //price 
+				"exchange": { // exchange to fiat currency
+					"CNY" // Chinese Yuan
+					"KRW" //Korean Won
+				},
+				"fiat" //
+				"percent_change": //percent change
+				"amount": //trade amount				                           "matching_amount": //matching amount
+				"matched_amount":  //matched amount
+			}],
+			"best_price": //best bid price
+			"max_amount": //max bid amount
+		},
+		"sell": { //sell
+			"orders": [], //order list
+			"best_price": //lowest ask price
+			"max_amount": //maximum ask amount
+		}
+	}
+}
+```
+## place order
+### POST /api_market/placeOrder
+**request parameter**
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 market_type | yes | string | market type | | 1
@@ -589,10 +663,9 @@ market | yes | string | market | |
 token | yes | string | token name | | 
 type | yes | string | buy/sell | | 1buy 2sell 
 price | yes | string | price | | 
-amount | yes | string | amount | | 
+amount | yes | string | amount | |
 
 **respond parameter**
-
 ```
 {
     "code": 0,
@@ -623,25 +696,25 @@ amount | yes | string | amount | |
 
 ```
     "data": {
-        "id": order id,
-        "status": status 0canceled 1created 2matching 3completed,
+        "id":  order ID
+        "status":  status 0 canceled 1 created 2 matching 3 completed
         "order_no": order number,
         "type": type 1buy 2sell,
-        "market_type": market type  value for now can be 1,
+        "market_type": market type  value for now is 1,
         "account_id_from": payment account id',
         "account_id_to": recipient account id',
         "org_id": organization id,
-        "user_id": user id,
-        "market": market,
+        "user_id":  user ID,
+        "market": marke,
         "token": token name,
         "price": price,
         "amount": amount of token,
         "volume": trading volume of token,
         "matched_amount": matched amount of token,
-        "matched_volume": match trading volume of token,
-        "avg_price": average price of match part of token,
-        "created_at": creation time,
-        "updated_at": update time
+        "matched_volume": matched trading volume of token,
+        "avg_price":average price of the matched part of token,
+        "created_at":  creation time,
+        "updated_at":  update time,
     }
 ```
 ## <span id='batchPlaceOrder'>place batch orders</span>
@@ -732,77 +805,73 @@ data | yes | array | array of orders | |
 ```
 ## <span id='getOrdersByOrderNo'>track orders by order number</span>
 ### POST /api_market/getOrdersByOrderNo
+
 **request parameter**
 
 parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-arr_order_no | yes | array | status,format：['2018090313134038386500017289','2018090313134038386500017345'] | | 
+arr_order_no | yes | array | status | | 
 
-**respond parameter**
+**response parameter**
 
 ```
 {
     "code": 0,
     "msg": "successful",
-    "data": {
-        "count": 10,
-        "data": [
-            {
-                "id": 1,
-                "status": 1,
-                "type": 1,
-                "market_type": 1,
-                "order_no": "2018090313134038386500017289",
-                "account_id": 6,
-                "user_id": 1,
-                "org_id": 12,
-                "market": "BTC",
-                "market_as": "BTC",
-                "token": "ETH",
-                "token_as": "ETH",
-                "price": "0.05",
-                "amount": "1",
-                "volume": "0.05",
-                "matched_amount": "0",
-                "matched_volume": "0",
-                "avg_price":"0",
-                "created_at": "2018-09-03 13:13:40",
-                "updated_at": "2018-09-03 13:13:40",
-                "unmatched_amount": "1"
-            },
-            {
-                "id": 2,
-                "status": 1,
-                "type": 1,
-                "market_type": 1,
-                "order_no": "2018090313134038386500017299",
-                "account_id": 6,
-                "user_id": 1,
-                "org_id": 12,
-                "market": "BTC",
-                "market_as": "BTC",
-                "token": "ETH",
-                "token_as": "ETH",
-                "price": "0.05",
-                "amount": "1",
-                "volume": "0.05",
-                "matched_amount": "0",
-                "matched_volume": "0",
-                "avg_price":"0",
-                "created_at": "2018-09-03 13:13:42",
-                "updated_at": "2018-09-03 13:13:42",
-                "unmatched_amount": "1"
-            }
-        ]
-    }
-}
+    "data": [
+        {
+            "id": 1,
+            "status": 1,
+            "type": 1,
+            "market_type": 1,
+            "order_no": "2018090313134038386500017289",
+            "account_id": 6,
+            "user_id": 1,
+            "org_id": 12,
+            "market": "BTC",
+            "market_as": "BTC",
+            "token": "ETH",
+            "token_as": "ETH",
+            "price": "0.05",
+            "amount": "1",
+            "volume": "0.05",
+            "matched_amount": "0",
+            "matched_volume": "0",
+            "avg_price":"0",
+            "created_at": "2018-09-03 13:13:40",
+            "updated_at": "2018-09-03 13:13:40",
+            "unmatched_amount": "1"
+        },
+        {
+            "id": 2,
+            "status": 1,
+            "type": 1,
+            "market_type": 1,
+            "order_no": "2018090313134038386500017299",
+            "account_id": 6,
+            "user_id": 1,
+            "org_id": 12,
+            "market": "BTC",
+            "market_as": "BTC",
+            "token": "ETH",
+            "token_as": "ETH",
+            "price": "0.05",
+            "amount": "1",
+            "volume": "0.05",
+            "matched_amount": "0",
+            "matched_volume": "0",
+            "avg_price":"0",
+            "created_at": "2018-09-03 13:13:42",
+            "updated_at": "2018-09-03 13:13:42",
+            "unmatched_amount": "1"
+        }
+    ]
 ```
-
 **data introduction**
 ```
     "data": {
         "id": order id,
-        "status": status 0canceled 1created 2matching 3completed,
+        "status": status 0 canceled 1created 2 matching 3 completed,
         "order_no": order number,
         "type": type 1buy 2sell,
         "market_type": market type  value for now is 1,
@@ -810,17 +879,17 @@ arr_order_no | yes | array | status,format：['2018090313134038386500017289','20
         "account_id_to": recipient account id',
         "org_id": organization id,
         "user_id": user id,
-        "market": market,
-        "market_as": market display name,
+        "market": market ,
+        "market_as": market alias（name displayed）,
         "token": token name,
-        "token_as": token display name,
-        "price": token price,
+        "token_as": token alias（name displayed）,
+        "price": price,
         "amount": amount of token,
-        "volume": trading volum of token,
+        "volume": volume of token,
         "matched_amount": matched amount of token,
         "matched_volume": matched trading volume of token,
-        "unmatched_amount": unmatched amount of token,
-        "avg_price": average price of matched part of token,
+        "unmatched_amount":unmatched amount of token,
+        "avg_price":average price of matched part of token,
         "created_at": creation time,
         "updated_at": update time
     }
@@ -832,9 +901,9 @@ arr_order_no | yes | array | status,format：['2018090313134038386500017289','20
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-order_nos | yes | json   | order number | | ["2018091315164516313901209422","2018091315164516313901209644"]
+order_nos | yes | json   | order number | | '["2018091315164516313901209422","2018091315164516313901209644"]'
 
-**respond parameter**
+**response parameter**
 
 ```
 {
@@ -845,13 +914,14 @@ order_nos | yes | json   | order number | | ["2018091315164516313901209422","201
 ```
 ## <span id='batchCancelOrder'>cancel orders by order number</span>
 ### POST /api_market/batchCancelOrder
+
 **request parameter**
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-order_nos | yes | array | group of order number | | ['2018090414105069206400047564','2018090414105069206400047211']
+order_nos | yes | array | group of order number | |
 
-**respond parameter**
+**response parameter**
 
 ```
 {
@@ -861,11 +931,13 @@ order_nos | yes | array | group of order number | | ['20180904141050692064000475
 ```
 ## <span id='getOrderByOrderNo'>get order by order number</span>
 ### POST /api_market/getOrderByOrderNo
-**request parameter**
+
+**response parameter**
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 order_no | yes | string | order number | | 
+
 **response parameter**
 
 ```
@@ -906,41 +978,42 @@ order_no | yes | string | order number | |
         "order_no": order number,
         "type": type 1buy 2sell,
         "market_type": market type  value for now is 1,
-        "account_id_from": payment account id’,
-        "account_id_to": recipient account id',
+        "account_id_from": payment id',
+        "account_id_to": recipient id',
         "org_id": organization id,
         "user_id": user id,
         "market": market,
-        "market_as": market display name,
+        "market_as": market alias（name displayed）,
         "token": token name,
-        "token_as": token diaplsy name",
+        "token_as": token alias（name displayed）,
         "price": price,
         "amount": amount of token,
         "volume": trading volume of token,
         "matched_amount": matched amount of token,
         "matched_volume": matched amount of token,
-        "unmatched_amount": unmatched amount of token,
-        "avg_price": average price of matched part of token,
+        "unmatched_amount":unmatched amount of token,
+        "avg_price":average price of matched part of token,
         "created_at": creation time,
         "updated_at": update time
     }
 ```
 ## <span id='getOrders'>get list of order</span>
 ### POST /api_market/getOrders
+
 **request parameter**
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-page | yes | string | page number | | 1~10000
+page | yes | string | page | | 1~10000
 size | yes | string | orders on each page | | 1~100
 type | no | string | type | | 1buy 2sell 
 market | no | string | market | | 
 token | no | string | token name | | 
 status | no | array | status, format：[0,1,2,3] | | 0canceled 1created 2matching 3completed
-begin_time | no | string | begin time， for example: 2018-08-20 00:00:00； must work with end_time| | 
-end_time | no | string | end time， for example: 2018-08-21 23:59:59；must work with start_time | | 
+begin_time | no | string | start time， example 2018-08-20 00:00:00； must work with end_time| | 
+end_time | no | string | end time， example:2018-08-21 23:59:59；must work with start_time | | 
 
-**respond parameter**
+**response parameter**
 
 ```
 {
@@ -1013,31 +1086,32 @@ end_time | no | string | end time， for example: 2018-08-21 23:59:59；must wor
         "org_id": organization id,
         "user_id": user id,
         "market": market,
-        "market_as": market display name,
+        "market_as": market alias（name displayed）,
         "token": token name,
-        "token_as": token display name,
+        "token_as": token alias （name displayed）,
         "price": price,
         "amount": amount of token,
         "volume": volume of token,
         "matched_amount": matched amount of token,
         "matched_volume": matched volume of token,
-        "unmatched_amount": unmatched amount of token,
-        "avg_price": average price of matched part of token,
+        "unmatched_amount":unmatched amount of token,
+        "avg_price":average price of matched part of token,
         "created_at": creation time,
         "updated_at": update time
     }
 ```
 ## <span id='getOrders_unsettled'>get the list of unsettled order</span>
 ### POST /api_market/getOrders
+
 **request parameter**
 
-Parameter name | essential or not | data type | description | default | range
+Parameter name | essential or not | data type | description | default | rang
 ---|---|---|---|---|---
 page | yes | string | page | | 1~10000
 size | yes | string | orders on each page | | 1~100
 status | no | array | status(1unmatched 2matching) | | [1,2]
 
-**respond parameter**
+**response parameter**
 
 ```
 {
@@ -1096,7 +1170,7 @@ status | no | array | status(1unmatched 2matching) | | [1,2]
     }
 }
 ```
-**data说明**
+**data introduction**
 
 ```
     "data": {
@@ -1105,41 +1179,138 @@ status | no | array | status(1unmatched 2matching) | | [1,2]
         "order_no": order number,
         "type": type 1buy 2sell,
         "market_type": market type  value for now is 1,
-        "account_id_from":payment account id',
+        "account_id_from": payment account id',
         "account_id_to": recipient account id',
         "org_id": organization id,
         "user_id": user id,
         "market": market,
-        "maket_as": market display name,
+        "market_as": market alias（name displayed）,
         "token": token name,
-        "token_as": token diaplsy name,
+        "token_as": token alias（name displayed）,
         "price": price,
         "amount": amount of token,
         "volume": volume of token,
         "matched_amount": matched amount of token,
         "matched_volume": matched amount of token,
-        "unmatched_amount": unmatched amount of token,
-        "avg_price": average price of matched part of token,
-        "created_at": creation time,
-        "updated_at": update time,
+        "unmatched_amount":unmatched amount of token,
+        "avg_price":average price of matched part of token,
+        "created_at":  creation time,
+        "updated_at": update time
     }
 ```
 
 ## <span id='getTrades'>get list of completed orders</span>
 ### POST /api_market/getTrades
+
 **request parameter**
 
-Parameter name | essential or not | data type | description | default | range
+parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 page | yes | string | page number | | 1~10000
 size | yes | string | orders on each page | | 1~100
 type | no | string | type | | 1buy 2sell 
 market | no | string | market | | 
 token | no | string | token name | | 
-begin_time | no | string | begin time， example: 2018-08-20 17:59:33； must work with end_time | | 
-end_time | no | string | end time， example: 2018-08-31 17:59:33； must work with start_time | | 
+begin_time | no | string | start time， example:2018-08-20 17:59:33； must work with end_time | | 
+end_time | no | string | end time， example:2018-08-31 17:59:33； must work with start_time | | 
 
 **respond parameter**
+
+```
+{
+    "code": 0,
+    "msg": "successful",
+    "data": {
+        "count": 10,
+        "data": [
+            {
+                "id": 1,
+                "trade_no": "2243534656575453445453343423",
+                "buy_order_id": 1,
+                "buy_order_no": "2243534656575453445453343465",
+                "sell_order_id": 1,
+                "sell_order_no": "12135647586799657463241324",
+                "dominance": 1,
+                "buyer_user_id": 1,
+                "seller_user_id": 2,
+                "org_id": 12,
+                "trade_strategy": 1,
+                "market": "BTC",
+                "market_as": "BTC",
+                "token": "ETH",
+                "token_as": "ETH",
+                "price": "10.00000000",
+                "amount": "1.00000000",
+                "volume": "1.00000000",
+                "created_at": "1970-01-01 08:00:01",
+                "updated_at": "2018-08-29 10:19:12"
+            },
+            {
+                "id": 2,
+                "trade_no": "2243534656575453445453345523",
+                "buy_order_id": 1,
+                "buy_order_no": "2243534656575453445453343472",
+                "sell_order_id": 1,
+                "sell_order_no": "12135647586799657463241367",
+                "dominance": 1,
+                "buyer_user_id": 1,
+                "seller_user_id": 2,
+                "org_id": 12,
+                "trade_strategy": 1,
+                "market": "BTC",
+                "market_as": "BTC",
+                "token": "ETH",
+                "token_as": "ETH",
+                "price": "10.00000000",
+                "amount": "1.00000000",
+                "volume": "1.00000000",
+                "created_at": "1970-01-01 08:00:01",
+                "updated_at": "2018-08-29 10:19:12"
+            }
+        ]
+    }
+}
+```
+**data introduction**
+
+```
+        "data": {
+            "id": 1,
+            "trade_no": order NO
+            "buy_order_id": ID for buying orders
+            "buy_order_no": buying order’s NO
+            "sell_order_id": ID for selling orders
+            "sell_order_no": Selling order’s NO
+            "dominance": taker
+            "buyer_user_id": buyer ID
+            "seller_user_id": seller ID
+            "org_id": organization ID
+            "trade_strategy": trade strategy 1 limit order
+            "market": market
+            "market_as": alias for market（name displayed）,
+            "token": token name,
+            "token_as": alias for token（name displayed）,
+            "price": price,
+            "amount": amount of market token,
+            "volume": amount of trading token,
+            "created_at": creation time
+            "updated_at": update time
+        }
+
+```
+## <span id='getTrades_single'> user single symbol trading record </span>
+### POST /api_market/getTrades
+
+**request parameter**
+
+Parameter name | required or optional | data type | discription | default value | value range
+ ---|---|---|---|---|---
+page | yes | string | page | | 1~10000
+size | yes | string | orders displayed per page | | 1~100
+market | no | string | market | | 
+token | no | string | token | | 
+
+**feedback parameter**
 
 ```
 {
@@ -1196,141 +1367,47 @@ end_time | no | string | end time， example: 2018-08-31 17:59:33； must work w
     }
 }
 ```
-**data introduction**
+**data discription**
 
 ```
         "data": {
             "id": 1,
-            "trade_no": completed order number,
-            "buy_order_id": buy order id,
-            "buy_order_no": buy order number,
-            "sell_order_id": sell order id,
-            "sell_order_no": sell order number,
-            "dominance": dominance,
-            "buyer_user_id": buyer user id,
-            "seller_user_id": seller user id,
+            "trade_no": order NO,
+            "buy_order_id": buying order ID
+            "buy_order_no": buyinh order NO,
+            "sell_order_id": selling order ID
+            "sell_order_no": selling order NO,
+            "dominance": taker
+            "buyer_user_id": buyer ID,
+            "seller_user_id": seller ID,
             "org_id": organization id,
             "trade_strategy": trade strategy 1 limit order,
             "market": market,
-            "market_as": market display name,
-            "token": token name,
-            "token_as": token display name,
+            "market": alias for market（name displayed）,
+            "token": token,
+            "token_as": alias for token（name displayed）,
             "price": price,
-            "amount": amount of token,
-            "volume": trading volume of token,
+            "amount": amount of market token,
+            "volume": amount of trading token,
             "created_at": creation time,
-            "updated_at": update time,
+            "updated_at": update time
         }
 
 ```
-## <span id='getTrades_single'>user single symbol trading record</span>
-### POST /api_market/getTrades
-**request parameter**
-
-Parameter name | essential or not | data type | description | default | range
----|---|---|---|---|---
-page | yes | string | page number | | 1~10000
-size | yes | string | orders on each page | | 1~100
-market | no | string | market | | 
-token | no | string | token name | | 
-
-**respond parameter**
-
-```
-{
-    "code": 0,
-    "msg": "successful",
-    "data": {
-        "count": 10,
-        "data": [
-            {
-                "id": 1,
-                "trade_no": "2243534656575453445453343423",
-                "buy_order_id": 1,
-                "buy_order_no": "2243534656575453445453343465",
-                "sell_order_id": 1,
-                "sell_order_no": "12135647586799657463241324",
-                "dominance": 1,
-                "buyer_user_id": 1,
-                "seller_user_id": 2,
-                "org_id": 12,
-                "trade_strategy": 1,
-                "market": "ETH",
-                "market_as": "ETH",
-                "token": "BTC",
-                "token_as": "BTC",
-                "price": "10.00000000",
-                "amount": "1.00000000",
-                "volume": "1.00000000",
-                "created_at": "1970-01-01 08:00:01",
-                "updated_at": "2018-08-29 10:19:12"
-            },
-            {
-                "id": 2,
-                "trade_no": "2243534656575453445453345523",
-                "buy_order_id": 1,
-                "buy_order_no": "2243534656575453445453343472",
-                "sell_order_id": 1,
-                "sell_order_no": "12135647586799657463241367",
-                "dominance": 1,
-                "buyer_user_id": 1,
-                "seller_user_id": 2,
-                "org_id": 12,
-                "trade_strategy": 1,
-                "market": "ETH",
-                "market_as": "ETH",
-                "token": "BTC",
-                "token_as": "BTC",
-                "price": "10.00000000",
-                "amount": "1.00000000",
-                "volume": "1.00000000",
-                "created_at": "1970-01-01 08:00:01",
-                "updated_at": "2018-08-29 10:19:12"
-            }
-        ]
-    }
-}
-```
-**data introduction**
-
-```
-        "data": {
-            "id": 1,
-            "trade_no": completed order number,
-            "buy_order_id": buy order id,
-            "buy_order_no": buy order number,
-            "sell_order_id": sell order id,
-            "sell_order_no": sell order number,
-            "dominance": dominance,
-            "buyer_user_id": buyer user id,
-            "seller_user_id": seller user id,
-            "org_id": organization id,
-            "trade_strategy": trade strategy  1 limit order,
-            "market": market,
-            "market_as": market display name,
-            "token": token name,
-            "token_as": token display name,
-            "price": price,
-            "amount": amount of token,
-            "volume": trading volume of token,
-            "created_at": creation time,
-            "updated_at": update time,
-        }
-
-```
-## <span id='searchDepositList'>search list of deposit</span>
+## <span id='searchDepositList'>search deposit list</span>
 ### POST /api_market/searchDepositList
+
 **request parameter**
 
-Parameter name | essential or not | data type | description | default | range
+Parameter name | required or optional | data type | discription | default value | value range
 ---|---|---|---|---|---
-page | yes | string | page number | | 1~10000
-size | yes | string | orders on each page | | 1~100 
-token | yes | string | token name, can be empty | | 
-begin_time | yes | string | begin time， example: 2018-08-20 17:59:33，can be empty；must work with end_time | | 
-end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empty; must work with begin_time | | 
+page | yes | string | page | | 1~10000
+size | yes | string | orders displayed per page | | 1~100
+token | yes | string | token，nullable | | 
+begin_time | yes | string | start time， for example 2018-08-20 17:59:33，nullable；shall be used in combination with end time | | 
+end_time | yes | string | end time， for example 2018-08-31 17:59:33，nullable；shall be used in combination with start time | | 
 
-**respond parameter**
+**feedback parameter**
 
 ```
 {
@@ -1374,38 +1451,39 @@ end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empt
         "count": 2
     }
 ```
-**data introduction：**
+**data discription：**
 ```
         "data": {
-            "id": deposit order id,
-            "user_id": user id,
-            "org_id": organization id,
-            "account_id": account id,
-            "token": token name,
-            "token_as": token display name,
+            "id": deposit order ID,
+            "user_id": user ID,
+            "org_id": organization ID,
+            "account_id": account ID,
+            "token": token,
+            "token_as": alias for token（name displayed）,
             "amount": amount,
             "blockchain_tx_id": txid,
-            "deposit_no": deposit order number,
+            "deposit_no": deposit order NO,
             "address": deposit address,
-            "confirm_count": confirm count,
-            "status": status 1created 5completed,
+            "confirm_count": confirmation amount,
+            "status": status 1 created 5 completed,
             "created_at": creation time,
-            "updated_at": update time,
+            "updated_at": update time
         }
 ```
-## <span id='searchWithdrawalList'>search list of withdraw</span>
+## <span id='searchWithdrawalList'>search withdrawal list</span>
 ### POST /api_market/searchWithdrawalList
+
 **request parameter**
 
-Parameter name | essential of not | data type | description | default | range
+Parameter name | required or optional | data type | discription | default value | value range
 ---|---|---|---|---|---
-page | yes | string | page number | | 1~10000
-size | yes | string | orders on each page | | 1~100
-token | yes | string | token name, can be empty | | 
-begin_time | yes | string | begin time， example: 2018-08-20 17:59:33，can be empty ；must work with end_time | | 
-end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empty ； must work with begin_time | | 
+page | yes | string | page | | 1~10000
+size | yes | string | orders displayed per page | | 1~100
+token | yes | string | token，nullable | |  
+begin_time | yes | string | start time， for example 2018-08-20 17:59:33，nullable；shall be used in combination with end time | | 
+end_time | yes | string | end time， for example 2018-08-31 17:59:33，nullable；shall be used in combination with start time | | 
 
-**respond parameter**
+**feedback parameter**
 
 ```
 {
@@ -1441,30 +1519,30 @@ end_time | yes | string | end time， example: 2018-08-31 17:59:33，can be empt
         "count": 1
     }
 ```
-**data introduction：**
+**data discription：**
 ```
         "data": {
-            "id": withdraw order id,
-            "user_id": user id,
-            "org_id": organization id,
-            "account_id": account id,
-            "fee_account_id": fee account id,
-            "token": token name,
-            "token_as": token display name,
+            "id": withdrawal order ID,
+            "user_id": user ID,
+            "org_id": organization ID,
+            "account_id": account ID,
+            "fee_account_id": transaction fee account ID,
+            "token": token,
+            "token_as": alias for token( name displayed)
             "fee_token": fee token name,
-            "protocol": protocal,
-            "amount": withdraw amount,
+            "protocol": protocol,
+            "amount": actual received amount,
             "apply_amount": applied amount,
             "blockchain_tx_id": txid,
             "network_fee": network fee,
-            "withdrawal_no": withdraw order number,
-            "address_to": address to,
-            "address_from": address from,
+            "withdrawal_no": withdrawal order NO,
+            "address_to": address transfer to,
+            "address_from": payment address,
             "fee_address": fee address,
-            "reason": auditing reason,
-            "confirm_count": confirm count,
-            "status": status 0not audited 1audited 2wallet deployed 3mining fee generated 4first block generated 5completed 6auditing failed 7cancel,
+            "reason": screening reason,
+            "confirm_count": confirmation amount,
+            "status": status0not audited 1audited 2wallet deployed 3mining fee generated 4first block generated 5completed 6auditing failed 7cancel,
             "created_at": creation time,
-            "updated_at":update time,
+            "updated_at": update time
         }
 ```
