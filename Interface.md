@@ -29,7 +29,7 @@ Deposit and withdraw | <a href="#search-withdraw-list">POST /api_market/searchWi
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 page | yes | string | page number | | 1~10000
-size | yes | string | orders on each page | | 1~100
+size | yes | string | orders on each page | | 1~10000
 
 **respond parameter**
 
