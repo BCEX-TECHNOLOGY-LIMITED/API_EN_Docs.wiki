@@ -908,7 +908,7 @@ arr_order_no | yes | array | status | |
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-order_nos | yes | json   | order number | | '["2018091315164516313901209422","2018091315164516313901209644"]'
+order_nos | yes | json   | order number | | "[\"2018091315164516313901209422\",\"2018091315164516313901209422\"]"
 
 **response parameter**
 
@@ -926,7 +926,7 @@ order_nos | yes | json   | order number | | '["2018091315164516313901209422","20
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-order_nos | yes | array | group of order number | |
+order_nos | yes | json | group of order number | | "[\"2018091315164516313901209422\",\"2018091315164516313901209422\"]"
 
 **response parameter**
 
