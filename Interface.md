@@ -30,7 +30,7 @@ Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
 page | yes | string | page number | | 1~10000
 size | yes | string | orders on each page | | 1~10000
-
+token| no | array | token list | | ['BTC','ETH','CKUSD'...]
 **respond parameter**
 
 ```
