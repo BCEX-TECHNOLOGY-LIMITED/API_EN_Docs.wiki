@@ -9,6 +9,7 @@ market condition | <a href="#get-24hr-price-for-all-symbles">GET /api_market/get
 Market condition | <a href="#single-symbol-latest-trading-record">GET /api_market/getLatestTradeByPair</a> | latest trade record of single symbol
 Market condition | <a href="#get-latest-data-of-trades-of-single-symbol">POST /api_market/getDataOfTradesLatest</a> | get latest data of trades of single symbol
 Market condition | <a href="#market-deep-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep
+Market condition | <a href="#buy-one-and-sell-one">POST /api_market/buyAndSellOnePrice</a> | deep
 Market condition | <a href="#token-price-information-of-single-sympol">GET /api_market/getLatestPrice</a> | token price information of single sympol
 User order information | <a href="#place-order">POST /api_market/placeOrder</a> | place order
 User order information | <a href="#place-batch-orders">POST /api_market/batchPlaceOrder</a> | place batch orders
@@ -578,6 +579,28 @@ token | yes | string | token name | |
                 "2.3"    //amount
             ]
         ]
+}
+```
+## <span id='buy-one-and-sell-one'>buy one and sell one</span>
+### GET /api_market/buyAndSellOnePrice
+**request parameter**
+
+Parameter name | essential or not | data type | description | default | range
+---|---|---|---|---|---
+market | yes | string | market | | 
+token | yes | string | token name | | 
+**respond parameter**
+```
+{
+    "buy": "0.02657781",
+    "sell": "1.1998887"
+}
+```
+**data introduction*
+```
+{
+    "buy": "0.02657781", //The highest price of buy
+    "sell": "1.1998887"  //The lowest price of sell
 }
 ```
 ## <span id='depth'>token price information of single sympol </span>
