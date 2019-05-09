@@ -531,7 +531,7 @@ token | yes | string | token name | |
       }
     ]
 ```
-## <span id='depth'>market deep analysis of single symbol(disable)</span>
+## <span id='depth'>market deep analysis of single symbol</span>
 ### GET /api_market/market/depth
 **request parameter**
 
