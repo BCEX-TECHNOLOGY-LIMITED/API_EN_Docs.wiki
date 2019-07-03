@@ -8,7 +8,7 @@ market condition | <a href="#K-line">GET /api_market/apiKline</a> | K-Line
 market condition | <a href="#get-24hr-price-for-all-symbles">GET /api_market/getTradeLists</a> | 24hr conditions for all symbols
 Market condition | <a href="#single-symbol-latest-trading-record">GET /api_market/getLatestTradeByPair</a> | latest trade record of single symbol
 Market condition | <a href="#get-latest-data-of-trades-of-single-symbol">POST /api_market/getDataOfTradesLatest</a> | get latest data of trades of single symbol
-Market condition | <a href="#market-deep-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep
+Market condition | <a href="#market-deep-analysis-of-single-symbol">POST /api_market/market/depth</a> | deep(Order book)
 Market condition | <a href="#buy-one-and-sell-one">POST /api_market/buyAndSellOnePrice</a> | deep
 Market condition | <a href="#token-price-information-of-single-sympol">GET /api_market/getLatestPrice</a> | token price information of single sympol
 User order information | <a href="#place-order">POST /api_market/placeOrder</a> | place order
@@ -557,8 +557,8 @@ token | yes | string | token name | |
 
 Parameter name | essential or not | data type | description | default | range
 ---|---|---|---|---|---
-market | yes | string | market | | 
-token | yes | string | token name | | 
+market | yes | string | market name;For example:USDT | | 
+token | yes | string | token name;For example:ETH | | 
 **respond parameter**
 ```
 {
