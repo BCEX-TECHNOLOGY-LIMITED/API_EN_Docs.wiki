@@ -489,7 +489,7 @@ token | Yes | string | Token name;For example:ETH | |
     }
 ]
 ```
-**data说明**
+**data introduction**
 
 ```
 [
@@ -617,7 +617,7 @@ token | yes | string | token name | |
     "sell": "1.1998887"
 }
 ```
-**data introduction*
+**data introduction**
 ```
 {
     "buy": "0.02657781", //The highest price of buy
