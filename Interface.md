@@ -467,10 +467,10 @@ limit | yes | string | limit amount | |
 
 Parameter name | essential or not | data type | description | default |range
 ---|---|---|---|---|---
-market | Yes | string | Market | | 
-token | Yes | string | token name | | 
+market | Yes | string | Market name;For example:USDT | | 
+token | Yes | string | Token name;For example:ETH | | 
 
-**respond parameter**
+**respond parameter(Default 100)**
 ```
 [
     {
