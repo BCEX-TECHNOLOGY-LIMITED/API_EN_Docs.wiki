@@ -581,7 +581,7 @@ token | yes | string | token name;For example:ETH | |
 	}
 }
 ```
-**data introduction*
+**data introduction**
 ```
 {
         "bids": [
