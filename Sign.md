@@ -190,7 +190,7 @@ req.write(qs.stringify(sign(params)));
 
 req.end();
 
-function sign(data){
+function sign(data) {
     data = objKeySort(data);
     var sign = crypto.createSign('sha1');
     sign.update(JSON.stringify(data));
